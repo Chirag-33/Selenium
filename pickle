@@ -1,0 +1,68 @@
+✅ What Is pickle in Python?
+TL;DR:
+pickle is a built-in Python module that lets you save (serialize) Python objects to a file, and load (deserialize) them back later.
+
+Think of it as a way to freeze a Python object (like cookies, lists, dicts, classes) and store it on disk, so you can "unfreeze" it later and reuse it exactly as it was.
+
+🔍 Why Use pickle for Selenium Cookies?
+Because:
+driver.get_cookies() returns a list of dictionaries (complex data).
+
+pickle can directly store and restore this data structure with no manual conversion.
+
+It works faster and more reliably than JSON for some edge cases (like custom objects).
+
+If you save it using pickle, you don't need to write any custom logic — it saves the entire structure exactly as is.
+
+📦 What Does a Cookie Look Like in Selenium?
+python
+Copy
+Edit
+{
+  'domain': '.flipkart.com',
+  'name': 'ssoToken',
+  'value': 'abc123xyz',
+  'path': '/',
+  'expiry': 1712345678,
+  'httpOnly': True,
+  'secure': True
+}
+That’s just one cookie — and you may have 10–50 of them.
+
+✍️ Common pickle Methods
+Here are the key ones:
+
+Saving (Serializing)
+python
+Copy
+Edit
+import pickle
+
+with open("data.pkl", "wb") as f:
+    pickle.dump(my_data, f)
+Loading (Deserializing)
+python
+Copy
+Edit
+with open("data.pkl", "rb") as f:
+    my_data = pickle.load(f)
+That’s 95% of what you’ll use with pickle.
+
+🆚 When Should You Use pickle vs json?
+Feature	pickle	json
+Stores complex objects	✅ Yes (e.g. Python dicts, lists, sets)	✅ Basic data only (dict, list, str, int)
+Human-readable	❌ No (binary)	✅ Yes
+Cross-language support	❌ Python-only	✅ Yes
+Safer for public sharing	❌ Can be insecure	✅ Safer
+Works out-of-the-box for Selenium cookies	✅ Yes	✅ With small adjustments
+
+🛑 Security Warning About Pickle
+If you open a pickle file from an untrusted source, it can execute malicious code. Always trust the source before loading a .pkl file.
+
+✅ Bottom Line
+pickle is used here because Selenium's get_cookies() returns Python objects, and pickle saves them with zero effort.
+
+You can load them later to restore your session.
+
+It's simple, fast, and does exactly what we need for session cookies.
+
